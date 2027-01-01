@@ -83,15 +83,27 @@ class PuzzleView(context: Context) : View(context) {
             drawPiece(canvas, pieces[selected], dragX, dragY, 20f)
         }
         if (gameOver) {
-            paint.color = 0xDD06152B.toInt()
-            canvas.drawRoundRect(25f, h/2-90, w-25f, h/2+90, 20f, 20f, paint)
-            paint.color = 0xFFFFFFFF.toInt()
+            canvas.drawColor(0xAA020817.toInt())
+            paint.color = 0xFF12345D.toInt()
+            canvas.drawRoundRect(25f, h/2-145f, w-25f, h/2+145f, 25f, 25f, paint)
             paint.textAlign = Paint.Align.CENTER
-            paint.textSize = 27f
-            canvas.drawText("Hết nước đi!", w/2, h/2-20, paint)
-            paint.textSize = 17f
-            canvas.drawText("Chạm để chơi lại", w/2, h/2+25, paint)
+            paint.typeface = android.graphics.Typeface.DEFAULT_BOLD
+            paint.color = 0xFFFFC928.toInt()
+            paint.textSize = 30f
+            canvas.drawText("GAME OVER", w/2, h/2-85f, paint)
+            paint.color = 0xFFFFFFFF.toInt()
+            paint.textSize = 21f
+            canvas.drawText("Diem: $score", w/2, h/2-30f, paint)
+            paint.color = 0xFF7FE0FF.toInt()
+            paint.textSize = 18f
+            canvas.drawText("Ky luc: $best", w/2, h/2+10f, paint)
+            paint.color = 0xFF16A6E8.toInt()
+            canvas.drawRoundRect(55f, h/2+48f, w-55f, h/2+108f, 16f, 16f, paint)
+            paint.color = 0xFFFFFFFF.toInt()
+            paint.textSize = 19f
+            canvas.drawText("CHOI LAI", w/2, h/2+86f, paint)
             paint.textAlign = Paint.Align.LEFT
+            paint.typeface = android.graphics.Typeface.DEFAULT
         }
     }
 
