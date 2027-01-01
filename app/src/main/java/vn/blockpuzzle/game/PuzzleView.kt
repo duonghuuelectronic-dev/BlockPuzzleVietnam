@@ -172,6 +172,7 @@ class PuzzleView(context: Context) : View(context) {
         android.util.Log.d("PUZZLE_SAVE", "best=$best saved=" + prefs.edit().putInt("best_score", best).commit())
         pieces[index] = newPiece()
         gameOver = pieces.indices.none { i -> hasMove(pieces[i]) }
+        invalidate()
     }
 
     private fun hasMove(piece: Piece): Boolean {
