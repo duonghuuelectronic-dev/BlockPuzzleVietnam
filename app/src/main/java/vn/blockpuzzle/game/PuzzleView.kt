@@ -26,7 +26,7 @@ class PuzzleView(context: Context) : View(context) {
     private data class Piece(val cells: Array<IntArray>, val color: Int)
     private var pieces = MutableList(3) { newPiece() }
     private var score = 0
-    private var best = prefs.getInt("best_score", 0)
+    private var best = prefs.getInt("best_score", 0).also { android.util.Log.d("PUZZLE_LOAD", "best=$it") }
     private var selected = -1
     private var dragX = 0f
     private var dragY = 0f
@@ -157,7 +157,7 @@ class PuzzleView(context: Context) : View(context) {
         fullCols.forEach { c -> for (r in 0..9) board[r][c] = 0 }
         score += (fullRows.size + fullCols.size) * 100
         best = maxOf(best, score)
-        prefs.edit().putInt("best_score", best).apply()
+        android.util.Log.d("PUZZLE_SAVE", "best=$best saved=" + prefs.edit().putInt("best_score", best).commit())
         pieces[index] = newPiece()
         gameOver = pieces.indices.none { i -> hasMove(pieces[i]) }
     }
