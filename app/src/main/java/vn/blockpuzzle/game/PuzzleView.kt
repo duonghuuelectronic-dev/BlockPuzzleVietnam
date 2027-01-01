@@ -9,6 +9,7 @@ import android.view.View
 import kotlin.random.Random
 
 class PuzzleView(context: Context) : View(context) {
+    private val prefs = context.getSharedPreferences("block_puzzle", Context.MODE_PRIVATE)
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val board = Array(10) { IntArray(10) }
     private val colors = intArrayOf(0xFFFFC928.toInt(), 0xFF27C7FF.toInt(), 0xFF72E34B.toInt(), 0xFFB66BFF.toInt(), 0xFFFF5B62.toInt())
@@ -25,7 +26,7 @@ class PuzzleView(context: Context) : View(context) {
     private data class Piece(val cells: Array<IntArray>, val color: Int)
     private var pieces = MutableList(3) { newPiece() }
     private var score = 0
-    private var best = 0
+    private var best = prefs.getInt("best_score", 0)
     private var selected = -1
     private var dragX = 0f
     private var dragY = 0f
@@ -156,6 +157,7 @@ class PuzzleView(context: Context) : View(context) {
         fullCols.forEach { c -> for (r in 0..9) board[r][c] = 0 }
         score += (fullRows.size + fullCols.size) * 100
         best = maxOf(best, score)
+        prefs.edit().putInt("best_score", best).apply()
         pieces[index] = newPiece()
         gameOver = pieces.indices.none { i -> hasMove(pieces[i]) }
     }
